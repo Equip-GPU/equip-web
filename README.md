@@ -2,7 +2,7 @@
   <img src=".github/assets/logo-equip.png" alt="EQUIP logo" width="112" height="112" />
 </p>
 
-<h1 align="center">equip-web</h1>
+<h1 align="center">Equip Web</h1>
 
 <p align="center">
   <b>AI equity in, GPU power out.</b><br />
@@ -14,8 +14,8 @@
   <a href="https://equipgpu.com/marketplace">Marketplace</a> ·
   <a href="https://equipgpu.com/docs">Docs</a> ·
   <a href="https://x.com/EquipGPU">X</a> ·
-  <a href="https://github.com/Equip-GPU/equip-backend">equip-backend</a> ·
-  <a href="https://github.com/Equip-GPU/equip-contracts">equip-contracts</a>
+  <a href="https://github.com/Equip-GPU/equip-backend">Equip Backend</a> ·
+  <a href="https://github.com/Equip-GPU/equip-contracts">Equip Contracts</a>
 </p>
 
 <p align="center">
@@ -90,8 +90,8 @@ re-encoded in the browser from a pinned list of reviewed markets and refused if 
 
 ```mermaid
 flowchart LR
-    U[Browser] --> W[equip-web<br/>Next.js on Vercel]
-    W -- same-origin relay /api/v1 --> A[equip-backend API]
+    U[Browser] --> W[Equip Web<br/>Next.js on Vercel]
+    W -- same-origin relay /api/v1 --> A[Equip Backend API]
     U -- wallet signs --> C[Robinhood Chain<br/>GpuEscrow · PayRouter · Morpho]
 ```
 
@@ -100,7 +100,7 @@ flowchart LR
 - **The wallet signs everything.** Payments, approvals and Morpho calls are signed in the user's wallet (EIP-6963
   browser wallets through wagmi and viem). Approvals are exact amounts, never unlimited.
 - **Shared contracts with the backend.** API schemas, ABIs, contract registries and credit call encoding come from
-  the `@equip-gpu/*` packages published by [`equip-backend`](https://github.com/Equip-GPU/equip-backend).
+  the `@equip-gpu/*` packages published by [Equip Backend](https://github.com/Equip-GPU/equip-backend).
 - **Static where possible.** Public pages are prerendered; private pages are authenticated and `noindex`.
 
 ### Tech stack
@@ -149,7 +149,7 @@ pnpm test:browser        # Playwright suites against the production build (run p
 pnpm perf:lighthouse     # lab Lighthouse runs, written to .lighthouse/
 ```
 
-To use real data, run [`equip-backend`](https://github.com/Equip-GPU/equip-backend) locally and set
+To use real data, run [Equip Backend](https://github.com/Equip-GPU/equip-backend) locally and set
 `NEXT_PUBLIC_DATA_MODE`, `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_CHAIN_ID` (see `.env.example`).
 
 ## Design principles
@@ -165,8 +165,8 @@ To use real data, run [`equip-backend`](https://github.com/Equip-GPU/equip-backe
 
 | Repository | Contents |
 |---|---|
-| [`equip-backend`](https://github.com/Equip-GPU/equip-backend) | API, worker, indexer and the shared `@equip-gpu/*` packages |
-| [`equip-contracts`](https://github.com/Equip-GPU/equip-contracts) | `GpuEscrow`, `PayRouter`, `ProviderRegistry`, deployments |
+| [Equip Backend](https://github.com/Equip-GPU/equip-backend) | API, worker, indexer and the shared `@equip-gpu/*` packages |
+| [Equip Contracts](https://github.com/Equip-GPU/equip-contracts) | `GpuEscrow`, `PayRouter`, `ProviderRegistry`, deployments |
 
 ## Risk
 

@@ -13,7 +13,7 @@ import { useChainId, useConnection, useConnectors } from 'wagmi';
 import { connect, disconnect, switchChain } from 'wagmi/actions';
 import { useModal } from '@/components/overlays/modal';
 import { useToast } from '@/components/overlays/toast';
-import { IconTick, IconWarn, IconInfo } from '@/components/primitives/icons';
+import { IconTick, IconWarn, IconInfo, IconWallet } from '@/components/primitives/icons';
 import { api } from './api';
 import { activeChain } from './chains';
 import { useSession } from './session';
@@ -120,8 +120,17 @@ function EligibilityStep({ onDone }: { onDone: () => void }): ReactNode {
   );
 }
 
+/**
+ * EIP-6963 wallets announce their own name and icon. The generic `injected` connector is the same wallet as
+ * whichever one owns window.ethereum, so it is listed only when no wallet announced itself.
+ */
+export function visibleConnectors<T extends { id: string }>(all: readonly T[]): readonly T[] {
+  const announced = all.filter((c) => c.id !== 'injected');
+  return announced.length > 0 ? announced : all;
+}
+
 function ConnectStep(): ReactNode {
-  const connectors = useConnectors();
+  const connectors = visibleConnectors(useConnectors());
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const chain = activeChain();
@@ -140,8 +149,8 @@ function ConnectStep(): ReactNode {
             }}>
             <span className="wopt__i" aria-hidden="true">{/* Wallet icons are data URIs announced by EIP-6963 providers; next/image cannot optimize them. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {c.icon ? <img src={c.icon} alt="" width={22} height={22} /> : null}</span>
-            <div><b>{c.name}</b><small>{busy === c.uid ? 'Waiting for your wallet…' : 'Browser wallet'}</small></div>
+              {c.icon ? <img src={c.icon} alt="" width={22} height={22} /> : <IconWallet />}</span>
+            <div><b>{c.id === 'injected' ? 'Browser wallet' : c.name}</b><small>{busy === c.uid ? 'Waiting for your wallet…' : 'Browser wallet'}</small></div>
           </button>
         ))}
       </div>
