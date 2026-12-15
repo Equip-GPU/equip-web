@@ -1,0 +1,21 @@
+/*
+ * Styles for production components that are absent from the approved prototype
+ * (DESIGN_SYSTEM.md §14). Each rule reuses existing tokens and patterns only:
+ * no new colours, fonts, radii or shadows (DSA-08). Pending Head Developer approval.
+ */
+
+/* NC-15 skeleton: static muted surface blocks. No shimmer, so no new gradient or motion is introduced. */
+.skel { display: block; border-radius: var(--r-xs); background: var(--surface); position: relative; overflow: hidden; }
+.skel--line { height: .875rem; }
+.skel--row { height: 96px; border-top: 1px solid var(--line); background: transparent; }
+.skel--row::before { content: ""; position: absolute; inset: 22px 0 auto 0; height: 14px; width: 38%; border-radius: var(--r-xs); background: var(--surface); }
+
+/* NC-14 maintenance banner: the existing bad callout, full width above the views. */
+.maint { margin: 0 0 20px; }
+
+/* NC-16 / NC-04 status pages inside the app shell reuse .empty; this only spaces the actions. */
+.empty__acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+/* NC-17 legal shells reuse the docs article typography. */
+.legal__status { margin-bottom: 28px; }
+

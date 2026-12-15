@@ -1,0 +1,64 @@
+/*
+ * Global stylesheet. The approved prototype CSS is imported in its original order so the cascade
+ * is identical to index-v2.html (ADR-24). Tailwind CSS v4 is available for layout utilities on new
+ * components; its theme is generated from the same tokens and its utilities live in a cascade
+ * layer, so they never override the ported rules. Tailwind preflight is intentionally not loaded.
+ */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./hero-core.css";
+@import "./landing.css";
+@import "./app.css";
+@import "./overlays.css";
+@import "./landing-v2.css";
+@import "./additions.css";
+
+@theme inline {
+  --*: initial;
+
+  --color-background-deep: var(--background-deep);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ocean-steel: var(--ocean-steel);
+  --color-steel-blue: var(--steel-blue);
+  --color-primary: var(--primary);
+  --color-primary-highlight: var(--primary-highlight);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-light-surface: var(--light-surface);
+  --color-light-text: var(--light-text);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --spacing: 4px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Breakpoints exactly as in the prototype (DESIGN_SYSTEM.md §4.3). */
+  --breakpoint-xs: 420px;
+  --breakpoint-sm: 480px;
+  --breakpoint-s560: 560px;
+  --breakpoint-s600: 600px;
+  --breakpoint-s620: 620px;
+  --breakpoint-s640: 640px;
+  --breakpoint-s720: 720px;
+  --breakpoint-s760: 760px;
+  --breakpoint-s860: 860px;
+  --breakpoint-s900: 900px;
+  --breakpoint-s1000: 1000px;
+  --breakpoint-s1024: 1024px;
+  --breakpoint-s1100: 1100px;
+  --breakpoint-s1180: 1180px;
+  --breakpoint-s1200: 1200px;
+  --breakpoint-s1240: 1240px;
+}

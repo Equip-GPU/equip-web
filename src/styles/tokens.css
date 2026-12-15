@@ -1,0 +1,73 @@
+/* Ported verbatim from index-v2.html lines 42-111 (design tokens). Do not restyle; see DESIGN_SYSTEM.md.
+   The families are self-hosted by next/font under their original names (src/lib/fonts.ts), so the
+   prototype font stacks and metric-matched fallbacks apply unchanged. */
+/* ==========================================================================
+   EQUIP V2: design tokens
+   ========================================================================== */
+:root {
+  --background-deep: #010101;
+  --background: #091016;
+  --surface: #182835;
+  --surface-elevated: #203646;
+  --border: #304B60;
+  --ocean-steel: #2F526E;
+  --steel-blue: #3D6B8D;
+  --primary: #467AA2;
+  --primary-highlight: #9FC5DF;
+  --text-primary: #FBFBF9;
+  --text-secondary: #B4C5D2;
+  --text-muted: #8398AA;
+  --light-surface: #E8EEF2;
+  --light-text: #091016;
+  --success: #4BC9A0;
+  --warning: #E5B76B;
+  --danger: #E77D85;
+
+  --grad-signature: linear-gradient(135deg,#010101 0%,#091016 20%,#182835 45%,#2F526E 70%,#467AA2 100%);
+
+  --font-display: "Space Grotesk", "SG Fallback", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Manrope", "Manrope Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Plex Fallback", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --line: rgba(159,197,223,.14);
+  --line-strong: rgba(159,197,223,.30);
+  --line-light: rgba(9,16,22,.16);
+  --line-light-strong: rgba(9,16,22,.42);
+
+  /* theme-scoped roles, flipped inside light sections */
+  --fg: var(--text-primary); --fg2: var(--text-secondary); --fg3: var(--text-muted);
+  --ln: var(--line); --ln2: var(--line-strong); --acc: var(--primary-highlight);
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px;
+
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --col-gap: clamp(12px, 1.6vw, 28px);
+  --maxw: 1568px;            /* 1440 content + gutters */
+  --nav-h: 72px;
+
+  --r-xs: 4px; --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --ease-in: cubic-bezier(.7,0,.84,0);
+  --ease-io: cubic-bezier(.65,0,.35,1);
+  --d-fast: 160ms; --d-med: 280ms; --d-reveal: 560ms; --d-cine: 820ms;
+
+  --z-nav: 100; --z-drawer: 200; --z-modal: 300; --z-toast: 400;
+
+  --fs-display: clamp(2.5rem, min(5.7vw, 10.6vh), 6rem);
+  --fs-xl: clamp(2.125rem, 4.5vw, 4rem);
+  --fs-lg: clamp(1.75rem, 3.3vw, 3rem);
+  --fs-md: clamp(1.25rem, 1.75vw, 1.75rem);
+  --fs-lead: clamp(1.0625rem, 1.25vw, 1.25rem);
+}
+.sec--light, .light {
+  --fg: var(--light-text); --fg2: var(--ocean-steel); --fg3: var(--ocean-steel);
+  --ln: var(--line-light); --ln2: var(--line-light-strong); --acc: var(--steel-blue);
+}
+
+/* Metric-matched local fallbacks so the web-font swap does not move the layout */
+@font-face { font-family: "SG Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans"); size-adjust: 108%; ascent-override: 90.7%; descent-override: 26.8%; line-gap-override: 0%; }
+@font-face { font-family: "Manrope Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans"); size-adjust: 101.5%; ascent-override: 105.3%; descent-override: 29.5%; line-gap-override: 0%; }
+@font-face { font-family: "Plex Fallback"; src: local("Menlo"), local("Consolas"), local("Liberation Mono"), local("Courier New"); size-adjust: 99.7%; ascent-override: 102.3%; descent-override: 27.1%; line-gap-override: 0%; }
+

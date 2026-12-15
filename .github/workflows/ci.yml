@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          # Writes a user-level .npmrc for @equip-gpu with NODE_AUTH_TOKEN (grant this repository read access in
+          # each package's settings).
+          registry-url: https://npm.pkg.github.com
+          scope: '@equip-gpu'
+      - name: Install
+        run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+      - name: Browser tests (e2e, SEO, accessibility)
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright test --project=e2e-desktop --project=e2e-mobile --project=seo --project=a11y

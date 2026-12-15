@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.lighthouse/
+
+# Environment files (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Agent instruction files stay local
+CLAUDE.md
+AGENTS.md
+.claude/
+
+# OS and editor files
+.DS_Store
+*.log

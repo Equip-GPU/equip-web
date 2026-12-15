@@ -1,0 +1,39 @@
+/*
+ * Testnet candidate UI (Phase 3: NC-01/02/03/05/06/07/09/10/11/23/24/27). Uses existing tokens only:
+ * no new colors, fonts or radii. Field styling follows the checkout hours input (.hoursinp).
+ */
+.lfield { display: block; margin-top: 12px; }
+.lfield > span { display: block; font: 600 .875rem/1.3 var(--font-body); margin-bottom: 8px; }
+.lfield input, .lfield textarea, .lfield select {
+  width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line-strong); border-radius: 0;
+  padding: 6px 2px 8px; color: var(--text-primary); font: 500 .875rem/1.45 var(--font-mono); outline: 0; resize: vertical;
+}
+.lfield textarea { min-height: 84px; }
+.lfield input:focus, .lfield textarea:focus, .lfield select:focus { border-color: var(--primary-highlight); box-shadow: 0 2px 0 var(--primary-highlight); }
+.lfield small { display: block; margin-top: 6px; color: var(--text-muted); font-size: .8125rem; line-height: 1.4; }
+.lmode { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+.lmode p { margin: 0; color: var(--text-secondary); font-size: .8125rem; line-height: 1.4; }
+.lacts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.lmono { font-family: var(--font-mono); word-break: break-all; }
+
+/* Live instances card (API-backed): order | status rows, with the actions under the rows and access details on their
+   own full-width row. The actions never take a column of their own, so every card keeps the same two columns whether
+   it shows Stop, Cancel, Dispute, several of them or none. The prototype .inst grid has five fixed columns for
+   different children; the live card has its own layout. */
+.inst.inst--live { grid-template-columns: 1fr; align-items: start; }
+.inst--live .inst__id :is(h2,h3) small { display: block; margin: 10px 0 0; line-height: 1.4; }
+.inst--live > .rows { min-width: 0; }
+.inst--live > .rows dd { white-space: nowrap; }
+.inst--live > .rows dd small { white-space: normal; }
+.inst--live > .lacts { margin-top: 0; justify-content: flex-end; }
+.inst--live > .lacts:empty, .inst--live > .inst__access:empty { display: none; }
+@media (max-width: 599px) { .inst--live > .lacts .btn { flex: 1; } }
+@media (min-width: 900px) {
+  .inst.inst--live { grid-template-columns: minmax(200px, 1fr) minmax(320px, 1.3fr); gap: 18px 48px; }
+  .inst--live > .lacts { grid-column: 2; }
+  .inst--live > .inst__access { grid-column: 1 / -1; }
+}
+
+/* SSH access command with a copy button (live instances card). */
+.cred__cmd { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.cred__cmd code { font: inherit; color: var(--text-primary); overflow-wrap: anywhere; }

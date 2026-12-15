@@ -1,0 +1,61 @@
+{
+  "name": "equip-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EQUIP web app (Next.js App Router) for the GPU compute marketplace on Robinhood Chain.",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24.0.0 <25",
+    "pnpm": ">=12.23.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc -p tsconfig.json && tsc -p tsconfig.e2e.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test --project=e2e-desktop --project=e2e-mobile",
+    "test:a11y": "playwright test --project=a11y",
+    "test:seo": "playwright test --project=seo",
+    "test:browser": "playwright test",
+    "perf:lighthouse": "node scripts/run-lighthouse.mjs"
+  },
+  "dependencies": {
+    "@equip-gpu/chain": "0.1.0",
+    "@equip-gpu/credit": "0.1.0",
+    "@equip-gpu/shared": "0.1.0",
+    "@tanstack/react-query": "5.108.4",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "viem": "2.58.8",
+    "wagmi": "3.7.11",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@equip-gpu/config": "0.1.0",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "chrome-launcher": "1.2.3",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "jsdom": "31.0.1",
+    "lighthouse": "13.6.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

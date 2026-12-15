@@ -1,0 +1,7 @@
+packages:
+  - "."
+allowBuilds:
+  esbuild: true
+# Own packages are published by equip-backend and exempt from the release-age delay.
+minimumReleaseAgeExclude:
+  - "@equip-gpu/*"
