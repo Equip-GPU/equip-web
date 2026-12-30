@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'EQUIP',
     short_name: 'EQUIP',
-    description: 'GPU compute marketplace for tokenized AI equities. AI equity in, GPU power out.',
+    description: 'Private GPUs for private AI, paid with tokenized AI equities. Hold AI equity. Run private AI.',
     start_url: '/',
     display: 'standalone',
     background_color: '#091016',

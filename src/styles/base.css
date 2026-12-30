@@ -83,7 +83,7 @@ p { text-wrap: pretty; }
 .nav__burger[aria-expanded="true"] span::before { transform: rotate(45deg); }
 .nav__burger[aria-expanded="true"] span::after { transform: rotate(-45deg); }
 @media (min-width: 640px) { .nav__cta .btn--ghost { display: inline-flex; } }
-@media (min-width: 1240px) { .nav__links { display: flex; } .nav__cta { margin-left: clamp(8px, 1.5vw, 28px); } .nav__burger { display: none; } }
+@media (min-width: 1320px) { .nav__links { display: flex; } .nav__cta { margin-left: clamp(8px, 1.5vw, 28px); } .nav__burger { display: none; } }
 @media (max-width: 420px) { .nav__cta .btn--primary { display: none; } }
 html:not(.js) .nav__burger { display: none; }
 

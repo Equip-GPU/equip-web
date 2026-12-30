@@ -35,7 +35,7 @@ test('every route has a unique title and description, canonical, OG and X card t
 
 test('landing title and description come from the approved prototype', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('EQUIP | GPU Compute Marketplace for Tokenized AI Equities');
+  await expect(page).toHaveTitle('EQUIP | Private GPUs for Private AI, Paid with Tokenized AI Equities');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://equipgpu.com');
 });
 

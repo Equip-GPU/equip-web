@@ -9,7 +9,7 @@ import { siteCopy } from './site-copy';
 import { X_HANDLE } from './social';
 
 export const SITE_NAME = 'EQUIP';
-export const LANDING_TITLE = 'EQUIP | GPU Compute Marketplace for Tokenized AI Equities';
+export const LANDING_TITLE = 'EQUIP | Private GPUs for Private AI, Paid with Tokenized AI Equities';
 export const LANDING_DESCRIPTION = siteCopy.landingDescription;
 export const OG_DESCRIPTION = siteCopy.ogDescription;
 export const X_DESCRIPTION = siteCopy.xDescription;
@@ -17,7 +17,7 @@ export { X_HANDLE };
 
 /** Default social image (app/opengraph-image.tsx), referenced explicitly because a page-level
  * `openGraph` object replaces the inherited one. */
-const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'EQUIP: GPU Compute Marketplace for Tokenized AI Equities. AI equity in, GPU power out.' };
+const OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'EQUIP: Private GPUs for Private AI. Hold AI equity. Run private AI.' };
 
 export const indexingEnabled = (): boolean => serverEnv().INDEXING_ENABLED;
 

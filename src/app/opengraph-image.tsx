@@ -5,7 +5,7 @@
 import { ImageResponse } from 'next/og';
 import { MARK_GRADIENT, MARK_PATH, MARK_VIEWBOX, WORDMARK_PATH, WORDMARK_VIEWBOX } from '@/components/brand/mark';
 
-export const alt = 'EQUIP: GPU Compute Marketplace for Tokenized AI Equities. AI equity in, GPU power out.';
+export const alt = 'EQUIP: Private GPUs for Private AI. Hold AI equity. Run private AI.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -28,8 +28,8 @@ export default function OpengraphImage(): ImageResponse {
           </svg>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div style={{ fontSize: 68, lineHeight: 1.02, letterSpacing: -2, maxWidth: 900 }}>AI equity in, GPU power out.</div>
-          <div style={{ fontSize: 30, color: '#B4C5D2' }}>GPU compute marketplace for tokenized AI equities on Robinhood Chain.</div>
+          <div style={{ fontSize: 68, lineHeight: 1.02, letterSpacing: -2, maxWidth: 900 }}>Hold AI equity. Run private AI.</div>
+          <div style={{ fontSize: 28, color: '#B4C5D2' }}>Private GPUs for private AI, paid with tokenized AI equities on Robinhood Chain.</div>
         </div>
       </div>
     ),

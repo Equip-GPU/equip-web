@@ -1,5 +1,6 @@
 /**
- * Landing page (`/`): all 13 sections of the approved HTML (FR-LND-01), statically generated with
+ * Landing page (`/`): the 13 sections of the approved HTML (FR-LND-01) plus the Private AI
+ * section (brief 2026-12-30), statically generated with
  * client islands for the loader handoff, Compute Core, calculators, board, console and accordion.
  */
 import type { Metadata } from 'next';
@@ -7,6 +8,7 @@ import type { ReactNode } from 'react';
 import { IntroLoader } from '@/components/landing/intro-loader';
 import { LandingNav } from '@/components/landing/landing-nav';
 import { Hero } from '@/components/landing/hero';
+import { PrivateSection } from '@/components/landing/private-section';
 import { ValueSection } from '@/components/landing/value-section';
 import { GpiSection } from '@/components/landing/gpi-section';
 import { PaymentsSection } from '@/components/landing/payments-section';
@@ -36,14 +38,15 @@ export default async function LandingPage(): Promise<ReactNode> {
         <div id="landing">
           <div className="open">
             <Hero />
-            <ValueSection />
+            <PrivateSection />
           </div>
+          <Workloads />
+          <ValueSection />
           <GpiSection references={references} />
           <PaymentsSection />
           <MarketPreview skus={preview.skus} live={preview.live} />
           <ArchitectureSection />
           <CreditSection reference={references[0]?.source === 'live' ? references[0] : undefined} />
-          <Workloads />
           <SecuritySection />
           <TokenSection />
           <div className="close">

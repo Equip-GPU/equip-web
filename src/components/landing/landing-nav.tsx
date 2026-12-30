@@ -11,6 +11,7 @@ import { X_URL } from '@/lib/social';
 import { WalletButton } from '@/components/app/wallet';
 
 const LINKS = [
+  ['private', 'Private AI', 'Private AI'],
   ['value', 'Protocol', 'Protocol'],
   ['gpi', 'GPI', 'GPU Power Index'],
   ['payments', 'Payments', 'Payments'],
@@ -36,7 +37,7 @@ export function LandingNav(): ReactNode {
     const onScroll = (): void => setStuck(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    const onResize = (): void => { if (window.innerWidth >= 1240) setMenu(false); };
+    const onResize = (): void => { if (window.innerWidth >= 1320) setMenu(false); };
     window.addEventListener('resize', onResize);
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); };
   }, [setMenu]);
