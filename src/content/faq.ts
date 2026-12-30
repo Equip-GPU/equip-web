@@ -7,6 +7,18 @@ export interface FaqItem { q: string; a: readonly string[] }
 
 export const FAQ: readonly FaqItem[] = [
   {
+    "q": "How private is it?",
+    "a": [
+      "EQUIP does not receive your prompts, outputs, or private SSH keys. Your instance runs on hardware operated by a compute provider, so you are also trusting that provider. Payments settle on-chain and are publicly visible."
+    ]
+  },
+  {
+    "q": "What does private inference mean here?",
+    "a": [
+      "You rent a GPU instance and run an open-weight model on it yourself. EQUIP does not host the model or offer an inference API today."
+    ]
+  },
+  {
     "q": "What can I pay with?",
     "a": [
       "Three options: AI stock tokens, which are swapped to USDG inside the same transaction; USDG directly; or credit borrowed against stock-token collateral through an external lending protocol.",

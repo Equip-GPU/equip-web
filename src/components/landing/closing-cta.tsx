@@ -15,7 +15,7 @@ export function ClosingCta(): ReactNode {
       <div className="wrap cta__in">
         <div className="cta__copy">
           <RevealHeading as="h2" className="cta__h rv" id="cta-h" manual>
-            The AI you hold can pay for GPUs{' '}
+            The AI you hold can run your private AI{' '}
             <em>today.</em>
           </RevealHeading>
           <div className="cta__row">

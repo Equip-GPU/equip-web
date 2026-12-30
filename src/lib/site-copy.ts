@@ -28,8 +28,8 @@ const PROTOTYPE = {
   marketplaceMeta: null as string | null,
   checkoutMeta: 'Configure a GPU rental and review the order summary. Simulated checkout on demo data.',
   landingDescription: 'EQUIP is a proposed GPU compute marketplace on Robinhood Chain. Explore GPU rentals paid with tokenized AI equities, USDG payments, collateral-backed credit and your GPU Power Index in this demo prototype.',
-  ogDescription: 'AI equity in, GPU power out. A proposed GPU rental marketplace on Robinhood Chain that accepts tokenized AI equities, USDG and collateral-backed credit. Demo prototype.',
-  xDescription: 'AI equity in, GPU power out. Explore GPU rentals, USDG payments, GPU on Credit and your GPU Power Index. Demo prototype.',
+  ogDescription: 'Hold AI equity. Run private AI. A proposed GPU rental marketplace on Robinhood Chain that accepts tokenized AI equities, USDG and collateral-backed credit. Demo prototype.',
+  xDescription: 'Hold AI equity. Run private AI. Explore GPU rentals, USDG payments, GPU on Credit and your GPU Power Index. Demo prototype.',
   gatesNow: 0,
   gates: [
     ['Design prototype', 'What you are using now. Demo data, no contracts.'],
@@ -60,9 +60,9 @@ const MAINNET: typeof PROTOTYPE = {
   jsonLdDescription: 'GPU compute marketplace on Robinhood Chain with USDG escrow settlement, live on mainnet.',
   marketplaceMeta: 'Rent GPU instances from curated providers, priced per GPU-hour in USDG and settled through an on-chain escrow on Robinhood Chain.',
   checkoutMeta: 'Configure a GPU rental, review the order summary and pay in USDG through the EQUIP escrow on Robinhood Chain.',
-  landingDescription: 'EQUIP is a GPU compute marketplace live on Robinhood Chain mainnet. Rent GPU instances priced in USDG, settled through an on-chain escrow, and check your GPU Power Index.',
-  ogDescription: 'AI equity in, GPU power out. A GPU rental marketplace on Robinhood Chain with USDG escrow settlement, live on mainnet.',
-  xDescription: 'AI equity in, GPU power out. GPU rentals with USDG escrow settlement, live on Robinhood Chain mainnet.',
+  landingDescription: 'Rent a dedicated GPU for private inference and pay with tokenized AI equities, USDG, or credit. Live on Robinhood Chain with on-chain escrow.',
+  ogDescription: 'Hold AI equity. Run private AI.',
+  xDescription: 'Hold AI equity. Run private AI.',
   gatesNow: 4,
   gates: [
     ['Design prototype', 'Interface and flows designed on demo data.'],

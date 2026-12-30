@@ -23,12 +23,12 @@ for (const w of WIDTHS) {
   });
 }
 
-test('landing navigation switches from burger to links at 1240px', async ({ page }) => {
-  await page.setViewportSize({ width: 1239, height: 900 });
+test('landing navigation switches from burger to links at 1320px', async ({ page }) => {
+  await page.setViewportSize({ width: 1319, height: 900 });
   await page.goto('/');
   await expect(page.locator('.nav__burger')).toBeVisible();
   await expect(page.locator('.nav__links')).toBeHidden();
-  await page.setViewportSize({ width: 1240, height: 900 });
+  await page.setViewportSize({ width: 1320, height: 900 });
   await expect(page.locator('.nav__burger')).toBeHidden();
   await expect(page.locator('.nav__links')).toBeVisible();
 });

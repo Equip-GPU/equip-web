@@ -16,7 +16,7 @@ export function Footer(): ReactNode {
               <svg className="logo__g" aria-hidden="true"><use href="#lg"></use></svg>
               <span className="logo__wm" aria-hidden="true"><svg className="wm-stroke"><use href="#wm"></use></svg></span>
             </a>
-            <p>AI equity in, GPU power out.</p>
+            <p>AI equity in, private AI out.</p>
             <p className="fine">{releaseCopy.footerFine}</p>
             <a className="btn btn--sm btn--ghost btn--plain foot__x" href={X_URL} target="_blank" rel="noopener noreferrer"><IconX /> Follow @EquipGPU<span className="sr"> on X (opens in a new tab)</span></a>
           </div>

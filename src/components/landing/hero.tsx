@@ -18,16 +18,16 @@ export function Hero(): ReactNode {
         <HeroStage />
         <div className="hero__body">
           <h1 className="hero__h" id="hero-h">
-            Pay for GPUs with the{' '}
-            <em>AI you&nbsp;hold.</em>
+            Hold AI equity. Run{' '}
+            <em>private&nbsp;AI.</em>
           </h1>
           <p className="hero__sub">
-            A GPU marketplace for Robinhood Chain where tokenized AI equities pay for compute: swap them at checkout, pay in USDG, or borrow against them.{' '}
-            <strong>AI equity in, GPU power out.</strong>
+            Turn tokenized AI equities into a dedicated GPU for private inference on Robinhood Chain.{' '}
+            <strong>Your model, your prompts, your instance.</strong>
           </p>
           <div className="hero__ctas">
             <Link className="btn btn--primary" href="/marketplace">
-              Explore Compute{' '}
+              Launch a private GPU{' '}
               <span className="arr"><svg aria-hidden="true"><use href="#i-arr"></use></svg></span>
             </Link>
             {' '}

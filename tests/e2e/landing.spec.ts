@@ -48,7 +48,7 @@ test.describe('intro loader (FR-LND-02)', () => {
     await page.goto('/');
     await expect(page.locator('html')).not.toHaveClass(/\bintro\b/);
     await expect(page.locator('html')).not.toHaveClass(/\bmotion\b/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Pay for GPUs with the AI you\s+hold\./);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Hold AI equity\. Run private\s+AI\./);
     await ctx.close();
   });
 
@@ -62,11 +62,11 @@ test.describe('intro loader (FR-LND-02)', () => {
 test.describe('landing page', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('renders all 13 sections in order with one h1 @all', async ({ page }) => {
+  test('renders all 14 sections in order with one h1 @all', async ({ page }) => {
     const issues = watchConsole(page);
     await page.goto('/');
     const ids = await page.locator('#landing section[id], #landing footer[id]').evaluateAll((els) => els.map((e) => e.id));
-    expect(ids).toEqual(['top', 'value', 'gpi', 'payments', 'compute', 'architecture', 'credit', 'workloads', 'security', 'token', 'faq', 'start', 'footer']);
+    expect(ids).toEqual(['top', 'private', 'workloads', 'value', 'gpi', 'payments', 'compute', 'architecture', 'credit', 'security', 'token', 'faq', 'start', 'footer']);
     await expect(page.locator('h1')).toHaveCount(1);
     expect(issues).toEqual([]);
   });
@@ -148,7 +148,7 @@ test.describe('landing page', () => {
     const q = page.getByRole('button', { name: 'Is there a $EQUIP token I can buy?' });
     await q.click();
     await expect(q).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('#faq-p10')).toContainText('No. $EQUIP has not launched.');
+    await expect(page.locator('#faq-p12')).toContainText('No. $EQUIP has not launched.');
   });
 });
 
