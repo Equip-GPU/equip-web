@@ -31,6 +31,28 @@ export function LandingMotion(): null {
     document.querySelectorAll<HTMLElement>('[data-sc]').forEach((el) => {
       cleanups.push(addScene(el, (r, vh) => setVar(el, '--p', clamp((vh * 1.04 - r.top) / (vh * 0.56), 0, 1).toFixed(3))));
     });
+    // Pinned scenes (Private AI, use cases): --p runs 0 to 1 over the length of the pin.
+    document.querySelectorAll<HTMLElement>('.priv__pin, .work__pin').forEach((pin) => {
+      cleanups.push(addScene(pin, (r, vh) => setVar(pin, '--p', clamp(-r.top / Math.max(1, r.height - vh), 0, 1).toFixed(4))));
+    });
+    // The prompt stream keeps moving from the moment the panel appears until the room has closed.
+    const stream = document.querySelector<HTMLElement>('.priv__stream');
+    cleanups.push(addScene(document.getElementById('private'), (r, vh) => setVar(stream, '--s', clamp((vh - r.top) / (vh * 2.4), 0, 1).toFixed(4))));
+    // Keyboard focus inside the room while it is still closed: jump to the end of the pin so the target is visible.
+    const room = document.getElementById('private-room');
+    const onRoomFocus = (): void => {
+      const pin = room?.closest<HTMLElement>('.priv__pin');
+      const stick = room?.parentElement;
+      if (!pin || !stick || getComputedStyle(stick).position !== 'sticky') return;
+      const end = pin.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+      if (window.scrollY < end - window.innerHeight * 0.25) window.scrollTo({ top: end });
+    };
+    room?.addEventListener('focusin', onRoomFocus);
+    cleanups.push(() => room?.removeEventListener('focusin', onRoomFocus));
+    // The three value steps fan out of one deck.
+    document.querySelectorAll<HTMLElement>('[data-fan]').forEach((el) => {
+      cleanups.push(addScene(el, (r, vh) => setVar(el, '--p', clamp((vh * 0.92 - r.top) / (vh * 0.62), 0, 1).toFixed(3))));
+    });
     // Marketplace doors slide apart.
     document.querySelectorAll<HTMLElement>('[data-doors]').forEach((d) => {
       cleanups.push(addScene(d.parentElement, (r, vh) => setVar(d, '--p', clamp((vh - r.top) / (vh * 0.86), 0, 1).toFixed(3))));

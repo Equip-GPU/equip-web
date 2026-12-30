@@ -19,11 +19,3 @@
 /* NC-17 legal shells reuse the docs article typography. */
 .legal__status { margin-bottom: 28px; }
 
-
-/* Private AI section (brief 2026-12-30): the value-section patterns (.path3 cards, .value__note) at full width. */
-.priv__g { row-gap: clamp(28px, 3vw, 44px); }
-.priv .path3, .priv .value__note, .priv__cta { grid-column: 1 / -1; }
-@media (min-width: 1024px) {
-  .priv .value__note { grid-column: 1 / span 7; align-self: center; }
-  .priv__cta { grid-column: 9 / -1; justify-self: end; align-self: center; }
-}
