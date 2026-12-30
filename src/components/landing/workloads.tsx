@@ -1,6 +1,7 @@
 /**
- * Workloads (landing section 3, use cases; order and copy from brief 2026-12-30). Procedural plates are generated on the server at build time
- * (DESIGN_SYSTEM.md §8.2); only their parallax drift runs on the client.
+ * Workloads (landing section 3, use cases; order and copy from brief 2026-12-30). Procedural plates are generated
+ * on the server at build time (DESIGN_SYSTEM.md §8.2). On large screens the section pins and the cards travel sideways as the page scrolls
+ * (LandingMotion, styles/narrative.css); otherwise they stay in the original staggered grid.
  */
 import type { ReactNode } from 'react';
 import { RevealHeading } from '@/components/motion/reveal-heading';
@@ -8,8 +9,8 @@ import { ProceduralPlate } from './procedural-plate';
 
 export function Workloads(): ReactNode {
   return (
-    <section className="sec sec--light work" id="workloads" aria-labelledby="work-h"><div className="wrap">
-        <div className="grid sec-top">
+    <section className="sec work" id="workloads" aria-labelledby="work-h"><div className="work__pin"><div className="work__stick"><div className="wrap work__track">
+        <div className="grid sec-top work__intro">
           <RevealHeading as="h2" className="h-xl rv" id="work-h">Private AI for work that shouldn&rsquo;t leave the room.</RevealHeading>
           <p className="lead">Live today: instance rental. You get a machine, you run your job, you stop it. What comes later is marked as planned, and none of it is presented as live.</p>
         </div>
@@ -69,6 +70,8 @@ export function Workloads(): ReactNode {
             </div>
           </article>
         </div>
-      </div></section>
+      </div>
+      <div className="wrap work__prog" aria-hidden="true"><i></i></div>
+      </div></div></section>
   );
 }

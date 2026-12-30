@@ -1,5 +1,6 @@
 /**
- * Value proposition (landing section 2, light editorial surface). Static copy from the approved HTML.
+ * Value proposition (landing section 4). Static copy from the approved HTML; the three steps fan out of one deck as
+ * the section scrolls (`--p` on `.fan`, styles/narrative.css).
  */
 import type { ReactNode } from 'react';
 import { RevealHeading } from '@/components/motion/reveal-heading';
@@ -8,7 +9,7 @@ export function ValueSection(): ReactNode {
   return (
     <section className="sec sec--light value before-fins" id="value" aria-labelledby="value-h"><div className="wrap">
         <RevealHeading as="h2" className="value__h rv" id="value-h" data-sc="">
-          AI equity in,{' '}
+          <span className="l1">AI equity in,</span>{' '}
           <span className="l2">GPU power out.</span>
         </RevealHeading>
         <div className="grid value__g">
@@ -25,7 +26,7 @@ export function ValueSection(): ReactNode {
               <li>Lending against stock tokens returns stablecoins only. Users are left to stitch borrowing and compute together themselves.</li>
             </ul>
           </aside>
-          <ol className="path3" data-sc="">
+          <ol className="path3 fan" data-fan="">
             <li>
               <svg viewBox="0 0 92 92" fill="none" aria-hidden="true">
                 <ellipse cx="46" cy="64" rx="34" ry="12" fill="#C9D6DF" stroke="#091016"></ellipse>
@@ -39,12 +40,12 @@ export function ValueSection(): ReactNode {
             </li>
             <li>
               <svg viewBox="0 0 92 92" fill="none" aria-hidden="true">
-                <path d="M4 46h22M26 46c14 0 12-22 28-22h10M26 46c14 0 12 22 28 22h10" stroke="#091016" strokeWidth="1.4"></path>
-                <path d="M58 18l6 6-6 6M58 62l6 6-6 6" stroke="#091016" strokeWidth="1.4"></path>
-                <rect x="68" y="14" width="20" height="20" fill="#091016"></rect>
-                <rect x="68.5" y="58.5" width="19" height="19" stroke="#091016"></rect>
-                <path d="M73 68v-4a5 5 0 0 1 10 0v4" stroke="#091016" strokeWidth="1.2"></path>
-                <circle cx="4" cy="46" r="3" fill="#091016"></circle>
+                <path d="M4 46h22M26 46c14 0 12-22 28-22h10M26 46c14 0 12 22 28 22h10" stroke="currentColor" strokeWidth="1.4"></path>
+                <path d="M58 18l6 6-6 6M58 62l6 6-6 6" stroke="currentColor" strokeWidth="1.4"></path>
+                <rect x="68" y="14" width="20" height="20" fill="currentColor"></rect>
+                <rect x="68.5" y="58.5" width="19" height="19" stroke="currentColor"></rect>
+                <path d="M73 68v-4a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="1.2"></path>
+                <circle cx="4" cy="46" r="3" fill="currentColor"></circle>
               </svg>
               <span className="tag">Swap or pledge</span>
               <h3>USDG</h3>
@@ -52,8 +53,8 @@ export function ValueSection(): ReactNode {
             </li>
             <li>
               <svg viewBox="0 0 92 92" fill="none" aria-hidden="true">
-                <rect x="6.5" y="6.5" width="79" height="79" stroke="#091016"></rect>
-                <g fill="#091016">
+                <rect x="6.5" y="6.5" width="79" height="79" stroke="currentColor"></rect>
+                <g fill="currentColor">
                   <rect x="14" y="14" width="13" height="13"></rect>
                   <rect x="31" y="14" width="13" height="13"></rect>
                   <rect x="48" y="14" width="13" height="13"></rect>
@@ -61,7 +62,7 @@ export function ValueSection(): ReactNode {
                   <rect x="14" y="31" width="13" height="13"></rect>
                   <rect x="31" y="31" width="13" height="13"></rect>
                 </g>
-                <g fill="#3D6B8D" fillOpacity=".3">
+                <g fill="currentColor" fillOpacity=".28">
                   <rect x="48" y="31" width="13" height="13"></rect>
                   <rect x="65" y="31" width="13" height="13"></rect>
                   <rect x="14" y="48" width="13" height="13"></rect>

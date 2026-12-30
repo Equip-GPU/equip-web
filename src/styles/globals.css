@@ -16,6 +16,7 @@
 @import "./overlays.css";
 @import "./landing-v2.css";
 @import "./additions.css";
+@import "./narrative.css";
 
 @theme inline {
   --*: initial;
