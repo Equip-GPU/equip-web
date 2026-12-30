@@ -3,7 +3,7 @@
  * hero. Existing tokens only. Every scene falls back to a settled, stacked layout without script, with reduced
  * motion, and on screens too small to pin.
  *   #private    light question, then a dark room that grows out of the GPU tile and fills the screen
- *   #workloads  dark gallery; cards travel sideways while the section is pinned
+ *   #workloads  the original light staggered grid (landing.css)
  *   #value      ice-blue surface; the three steps fan out of one deck, light to dark
  */
 .open > .priv, .work, .value { --cut: clamp(44px, 6.2vw, 88px); }
@@ -68,36 +68,9 @@ html.paused .room__flow { animation-play-state: paused !important; }
 }
 .room li:nth-child(2) { --n: 1; } .room li:nth-child(3) { --n: 2; }
 
-/* ---- Use cases: dark gallery ---------------------------------------------- */
-.work { background: linear-gradient(180deg, var(--background) 0%, var(--background-deep) 100%); padding-bottom: calc(clamp(88px, 10vw, 168px) + clamp(44px, 6.2vw, 88px)); }
-.work .plate::before { background: var(--background); }
-.work .wl__body { border-top-color: var(--line-strong); }
-.work .wl__body p { color: var(--text-secondary); }
-.work .wl__body .wl__spec { color: var(--primary-highlight); }
-.work .wl__body .wl__status { font: 500 .8125rem/1.5 var(--font-mono); color: var(--text-primary); max-width: none; }
-.work .wl__body .wl__status span { color: var(--text-muted); }
-.work__prog { display: none; }
-@media (min-width: 1024px) and (min-height: 600px) {
-  .motion .work { padding-block: 0 var(--cut); scroll-margin-top: 0; }
-  .motion .work__pin { height: calc(100svh + 230vh); }
-  .motion .work__stick { position: sticky; top: 0; height: 100svh; overflow: hidden; container-type: inline-size; display: flex; flex-direction: column; padding: calc(var(--nav-h) + clamp(16px, 4vh, 48px)) 0 clamp(20px, 4vh, 44px); }
-  .motion .work__track { flex: 1; min-height: 0; display: flex; gap: clamp(40px, 5vw, 88px); width: max-content; max-width: none; margin: 0; padding-inline: max(var(--gutter), calc((100cqw - var(--maxw)) / 2 + var(--gutter))); will-change: transform;
-    transform: translate3d(calc(clamp(0, calc((var(--p, 0) - .04) / .92), 1) * (100cqw - 100%)), 0, 0); }
-  .motion .work__intro { width: min(44cqw, 760px); margin: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; }
-  .motion .work__intro .h-xl { font-size: clamp(2.5rem, min(6.6cqw, 13.4vh), 7.25rem); line-height: .94; letter-spacing: -.048em; }
-  .motion .work__intro .lead { max-width: none; padding-top: 18px; border-top: 1px solid var(--line-strong); }
-  .motion .work__g { display: flex; gap: clamp(28px, 3vw, 56px); }
-  .motion .wl { display: flex; flex-direction: column; margin: 0; width: min(46cqw, 820px); min-height: 0; }
-  .motion .wl--b, .motion .wl--c { width: min(36cqw, 640px); }
-  .motion .wl .plate { flex: 1; min-height: 0; aspect-ratio: auto; }
-  .motion .wl .plate svg { left: -7%; width: 114%; translate: calc((var(--p, 0) - .5) * 9%) 0; }
-  .motion .wl .wl__body { grid-template-columns: none; gap: clamp(6px, 1.2vh, 12px); margin-top: 16px; padding-top: 16px; min-height: 12.5rem; align-content: start; }
-  .motion .wl .wl__body h3 { grid-row: auto; font-size: clamp(1.5rem, min(2.4vw, 4.6vh), 2.5rem); }
-  /* Every other card hangs from the ceiling: caption above, drawing below. */
-  .motion .wl:nth-child(even) .wl__body { order: -1; margin: 0 0 16px; }
-  .motion .work__prog { display: block; margin-top: clamp(14px, 3vh, 32px); }
-  .motion .work__prog i { display: block; height: 2px; background: linear-gradient(90deg, var(--primary-highlight), var(--primary-highlight)) no-repeat 0 0 / calc(var(--p, 0) * 100%) 100%, var(--line); }
-}
+/* ---- Use cases: the original light grid ------------------------------------ */
+/* Extra room for the value panel, whose cut corner overlaps this section. */
+.work { padding-bottom: calc(clamp(88px, 10vw, 168px) + var(--cut)); }
 
 /* ---- Value: ice-blue surface ---------------------------------------------- */
 .value { --fg2: var(--surface); --fg3: var(--surface); z-index: 1; margin-top: calc(var(--cut) * -1); padding-top: calc(clamp(88px, 10vw, 168px) + 12px);

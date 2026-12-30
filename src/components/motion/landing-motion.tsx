@@ -31,8 +31,8 @@ export function LandingMotion(): null {
     document.querySelectorAll<HTMLElement>('[data-sc]').forEach((el) => {
       cleanups.push(addScene(el, (r, vh) => setVar(el, '--p', clamp((vh * 1.04 - r.top) / (vh * 0.56), 0, 1).toFixed(3))));
     });
-    // Pinned scenes (Private AI, use cases): --p runs 0 to 1 over the length of the pin.
-    document.querySelectorAll<HTMLElement>('.priv__pin, .work__pin').forEach((pin) => {
+    // Pinned scene (Private AI): --p runs 0 to 1 over the length of the pin.
+    document.querySelectorAll<HTMLElement>('.priv__pin').forEach((pin) => {
       cleanups.push(addScene(pin, (r, vh) => setVar(pin, '--p', clamp(-r.top / Math.max(1, r.height - vh), 0, 1).toFixed(4))));
     });
     // The prompt stream keeps moving from the moment the panel appears until the room has closed.

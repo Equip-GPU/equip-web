@@ -19,10 +19,11 @@ export type PlateName = 'hall' | 'matrix' | 'stream' | 'agents';
 
 export const PLATES: Record<PlateName, () => string> = {
   hall: (): string => {
-    let r = rng(7), o = '<defs><linearGradient id="ph-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#010101"/><stop offset=".5" stop-color="#132230"/><stop offset="1" stop-color="#05090d"/></linearGradient><radialGradient id="ph-gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9FC5DF" stop-opacity=".95"/><stop offset=".25" stop-color="#467AA2" stop-opacity=".55"/><stop offset="1" stop-color="#467AA2" stop-opacity="0"/></radialGradient></defs>';
+    let o = '<defs><linearGradient id="ph-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#010101"/><stop offset=".5" stop-color="#132230"/><stop offset="1" stop-color="#05090d"/></linearGradient><radialGradient id="ph-gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9FC5DF" stop-opacity=".95"/><stop offset=".25" stop-color="#467AA2" stop-opacity=".55"/><stop offset="1" stop-color="#467AA2" stop-opacity="0"/></radialGradient></defs>';
     o += '<rect width="800" height="640" fill="url(#ph-bg)"/><ellipse cx="400" cy="318" rx="330" ry="250" fill="url(#ph-gl)"/>';
     let vx = 400, vy = 318;
     function wall(sign: number): string {
+      const r = rng(7); // same seed per wall, so the rack lights mirror each other around the door
       let nearX = sign < 0 ? -60 : 860, farX = vx + sign * 46, s = '';
       const us: number[] = []; for (let i = 0; i <= 9; i++) us.push(1 - Math.pow(0.7, i)); us.push(1);
       const X = (u: number): number => nearX + (farX - nearX) * u, T = (u: number): number => -20 + (vy - 34 + 20) * u, B = (u: number): number => 660 + (vy + 34 - 660) * u;
